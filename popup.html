@@ -46,16 +46,22 @@
 <body>
   <header>
     <h1>Contrast Checker</h1>
-    <p class="hint">Checks every visible text item on the page, including iframes, against WCAG 2.2 AA.</p>
+    <p class="hint">Checks every visible text item on the page, including iframes, against WCAG 2.2 AA. Items it cannot measure are listed as unable to determine.</p>
     <div class="row">
       <button id="scan" type="button">Scan whole page</button>
       <button id="copy" type="button" class="secondary">Copy report</button>
+      <button id="xlsx" type="button">Download Excel report</button>
+      <button id="pdf" type="button" class="secondary">Download PDF</button>
     </div>
     <div class="row">
       <label><input id="highlight" type="checkbox"> Outline failures on page</label>
     </div>
     <div class="row">
+      <label><input id="deep" type="checkbox"> Deep scan iframes in their own tabs (marks them red)</label>
+    </div>
+    <div class="row">
       <label><input id="live" type="checkbox"> Live re-check as page changes</label>
+      <label><input id="screen" type="checkbox" checked> Check on-screen pixels (top page)</label>
     </div>
     <div id="status" role="status" aria-live="polite"></div>
   </header>
@@ -64,22 +70,38 @@
     <div class="summary" id="summary" hidden>
       <div class="stat pass"><b id="nPass">0</b>pass</div>
       <div class="stat fail"><b id="nFail">0</b>fail</div>
-      <div class="stat review"><b id="nReview">0</b>review</div>
+      <div class="stat review"><b id="nReview">0</b>unable to determine</div>
       <div class="stat"><b id="nTotal">0</b>checked</div>
     </div>
     <div class="row" id="filterRow" hidden>
       <label>Show
         <select id="filter">
+          <option value="problems" selected>Failing and unable to determine</option>
           <option value="fail">Failing only</option>
-          <option value="review">Needs review</option>
+          <option value="review">Unable to determine</option>
           <option value="covered">Hidden under other elements</option>
+          <option value="notchecked">Not checked (hidden or clipped)</option>
           <option value="all">Everything</option>
         </select>
       </label>
     </div>
+    <div class="row" id="findRow" hidden>
+      <label style="flex:1">Find text
+        <input id="find" type="search" placeholder="e.g. Dashboard, Top Ideas, education" style="flex:1; font: inherit; padding: 4px;">
+      </label>
+    </div>
+    <div class="row" id="explainRow">
+      <label style="flex:1">Explain an element (CSS selector)
+        <input id="explainSel" type="search" placeholder="e.g. svg.legend a text" style="flex:1; font: inherit; padding: 4px;">
+      </label>
+      <button id="explain" type="button" class="secondary">Explain</button>
+    </div>
+    <pre id="explainOut" hidden style="white-space: pre-wrap; font: 12px/1.4 ui-monospace, monospace; background: #f3f4f6; padding: 8px; border-radius: 6px; max-height: 260px; overflow: auto;"></pre>
+    <div class="meta" id="frameSummary"' style="white-space: pre-line; margin-top: 10px;" hidden></div>
     <ul id="list" aria-label="Contrast results"></ul>
   </main>
 
+  <script src="export.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

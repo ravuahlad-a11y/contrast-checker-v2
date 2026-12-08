@@ -1,9 +1,20 @@
 {
   "manifest_version": 3,
   "name": "Contrast Checker (Full Page)",
-  "version": "2.0.0",
-  "description": "Checks text contrast across the whole page, including iframes and shadow DOM, using the colors the browser actually paints.",
-  "permissions": ["activeTab", "scripting", "webNavigation"],
+  "version": "4.0.16",
+  "description": "Checks the text content of the page, interactive and non-interactive, including iframes, for contrast, using the colors the browser actually paints.",
+  "permissions": ["activeTab", "scripting", "webNavigation", "tabs", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["scanner.js", "frame-agent.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_idle"
+    }
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Contrast Checker"
